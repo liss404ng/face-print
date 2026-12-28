@@ -1,0 +1,19 @@
+{
+  "name": "face-print",
+  "version": "1.0.0",
+  "private": true,
+  "description": "面容回路 FACE//PRINT — 第一关「锚点」：一关可玩的人脸识别流程训练模拟器",
+  "scripts": {
+    "test": "node tests/core.test.cjs",
+    "check": "node --check js/sim-core.js && node --check js/art.js && node --check js/app.js",
+    "e2e": "node tools/e2e.cjs",
+    "edge": "node tools/edge.cjs",
+    "build": "node tools/build-single.cjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^22.15.0"
+  }
+}

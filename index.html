@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070b09">
+  <meta name="description" content="面容回路 FACE//PRINT：一款用旧式终端美学讲清人脸识别流程的科幻互动游戏。第一关：锚点。">
+  <title>面容回路 · FACE//PRINT — 第一关：锚点</title>
+  <link rel="stylesheet" href="css/sim.css">
+</head>
+<body>
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span>F</span><span>P</span></div>
+      <div class="brand-copy">
+        <div class="brand-line"><span class="brand-face">FACE</span><span class="brand-slash">//</span><span class="brand-print">PRINT</span></div>
+        <div class="brand-sub">2ND GIG / FL.C · 镜厅协议 · 面部识别训练模拟器</div>
+      </div>
+    </div>
+    <div class="level-pill" aria-label="当前关卡">
+      <span class="level-no">LEVEL 01</span>
+      <span class="level-name">锚点 <i>/</i> ANCHORS</span>
+    </div>
+    <div class="top-actions">
+      <button id="btn-archive" class="btn btn-ghost btn-small" type="button" title="查看原始档案底片">
+        <span class="btn-dot" aria-hidden="true"></span>底片 027
+      </button>
+      <button id="btn-reset" class="btn btn-ghost btn-small" type="button" title="重新开始第一关">重置</button>
+      <div class="timer" title="本关用时"><span>RUN</span><strong id="timer">00:00</strong></div>
+    </div>
+  </header>
+
+  <nav class="flowbar" aria-label="人脸识别流程">
+    <div class="flow-label">PROCESS <span>/ 四工位</span></div>
+    <ol class="flow" id="flow">
+      <li class="flow-step is-active" data-phase="capture">
+        <span class="flow-idx">01</span><span class="flow-copy"><b>捕获</b><small>CAPTURE</small></span><span class="flow-mark" aria-hidden="true">▸</span>
+      </li>
+      <li class="flow-step" data-phase="align">
+        <span class="flow-idx">02</span><span class="flow-copy"><b>定标</b><small>ALIGN</small></span><span class="flow-mark" aria-hidden="true">▸</span>
+      </li>
+      <li class="flow-step" data-phase="encode">
+        <span class="flow-idx">03</span><span class="flow-copy"><b>编码</b><small>EMBED</small></span><span class="flow-mark" aria-hidden="true">▸</span>
+      </li>
+      <li class="flow-step" data-phase="match">
+        <span class="flow-idx">04</span><span class="flow-copy"><b>判定</b><small>DECIDE</small></span><span class="flow-mark" aria-hidden="true">▸</span>
+      </li>
+    </ol>
+    <div class="flow-motto">SENSE <span>→</span> ALIGN <span>→</span> EMBED <span>→</span> DECIDE</div>
+  </nav>
+
+  <main class="workspace">
+    <aside class="panel left-panel" aria-label="任务简报">
+      <section class="card mission-card">
+        <div class="card-head"><span class="kicker" id="mission-kicker">BRIEF / 任务简报</span><span class="card-index">A-01</span></div>
+        <h2 id="mission-title">先定位，再识别</h2>
+        <p id="mission-body" class="mission-body">底片上有 27 个预印编号——先忘掉它们。拖拽一个框，完整圈住画面中的人脸。</p>
+        <div class="mission-tag" id="mission-tag">目标 · 框出人脸</div>
+      </section>
+
+      <section class="card task-card">
+        <div class="card-head"><span class="kicker">CHECKLIST / 本关操作</span><span class="card-index" id="check-progress">0 / 4</span></div>
+        <ol class="checklist" id="checklist">
+          <li data-phase="capture"><span class="check-idx">01</span><span class="check-name">框出人脸<small>定位边界框</small></span><span class="check-mark"></span></li>
+          <li data-phase="align"><span class="check-idx">02</span><span class="check-name">放置 5 个锚点<small>相似变换对齐</small></span><span class="check-mark"></span></li>
+          <li data-phase="encode"><span class="check-idx">03</span><span class="check-name">提取特征向量<small>512 维 embedding</small></span><span class="check-mark"></span></li>
+          <li data-phase="match"><span class="check-idx">04</span><span class="check-name">做两次阈值判定<small>接受 / 拒绝</small></span><span class="check-mark"></span></li>
+        </ol>
+      </section>
+
+      <section class="card tech-card">
+        <div class="card-head"><span class="kicker">FIELD NOTE / 真实技术</span><span class="card-index">REAL</span></div>
+        <h3 id="tech-title">检测 ≠ 识别</h3>
+        <p id="tech-body" class="tech-body">人脸检测只回答「脸在哪里」，输出边界框与置信度；它不知道你是谁。识别要在检测与对齐之后才发生。</p>
+        <div class="tech-source" id="tech-source">相关概念 · 人脸检测 / Face Detection</div>
+      </section>
+
+      <section class="source-card">
+        <img id="source-thumb" src="assets/archive-source.png" alt="档案底片：带编号定位点的旧式人脸扫描图">
+        <div class="source-copy">
+          <span class="kicker">SOURCE PLATE / 底片 027</span>
+          <p>27 个示意标记与引线来自原图；它们是美学语言，不是算法标准。</p>
+          <button class="text-link" id="btn-source-card" type="button">查看原件与考据 <span aria-hidden="true">↗</span></button>
+        </div>
+      </section>
+    </aside>
+
+    <section class="stage" aria-label="交互主画布">
+      <div class="canvas-wrap" id="canvas-wrap">
+        <canvas id="scene" tabindex="0" aria-label="面部识别校准画布：请按左侧任务提示，用鼠标或触控操作"></canvas>
+        <div class="vertical-ghost" aria-hidden="true">FACE//PRINT</div>
+        <div class="stage-corner" aria-hidden="true">2ND GIG / FL.C</div>
+        <div class="stage-code" id="stage-code" aria-hidden="true">FP-01 // 027</div>
+        <div class="crt-sweep" aria-hidden="true"></div>
+
+        <div class="overlay intro-overlay" id="intro-overlay">
+          <div class="intro-copy">
+            <span class="kicker">ARCHIVE LINK // 档案接入</span>
+            <h1>面容<span>回路</span></h1>
+            <p class="intro-en">FACE//PRINT <i>·</i> LEVEL 01 / 锚点</p>
+            <p class="intro-lead">镜厅的旧识别系统只剩一张底片。别猜谁是谁——按真实流程，把一张脸变成可比较的证据。</p>
+            <ul class="intro-chips">
+              <li><b>01</b>框出人脸</li>
+              <li><b>02</b>校准 5 点</li>
+              <li><b>03</b>生成 512 维向量</li>
+              <li><b>04</b>按阈值判定</li>
+            </ul>
+            <div class="intro-actions">
+              <button id="btn-start" class="btn btn-primary btn-large" type="button">接入底片 027 <span aria-hidden="true">→</span></button>
+              <button id="btn-intro-source" class="btn btn-ghost" type="button">先看底片原件</button>
+            </div>
+            <p class="fineprint">约 4 分钟 · 人物、向量与分数均为可复现的模拟数据；本游戏不调用摄像头，也不运行真实人脸识别模型。</p>
+          </div>
+          <div class="intro-stamp" aria-hidden="true">
+            <span>PROTOCOL</span>
+            <strong>01</strong>
+            <em>ANCHORS</em>
+            <small>锚点 / 定标</small>
+          </div>
+        </div>
+
+        <div class="overlay results-overlay" id="results-overlay" hidden>
+          <div class="results-card">
+            <div class="results-top">
+              <div>
+                <span class="kicker">CALIBRATION COMPLETE // 关卡报告</span>
+                <h2>第一关完成 <span>· 锚点已锁定</span></h2>
+              </div>
+              <div class="rank-badge" aria-label="评级"><small>RANK</small><strong id="result-rank">A</strong></div>
+            </div>
+            <p class="results-lead">你已经走完一次可解释的人脸识别流程。真实系统更复杂，但这四步和这道阈值，是理解它的起点。</p>
+            <div class="result-stats">
+              <div><span>检测框 IoU</span><strong id="result-iou">0.00</strong><small>≥ 0.50 通过</small></div>
+              <div><span>对齐残差</span><strong id="result-align">0.0<em>px</em></strong><small>112 × 112 模板</small></div>
+              <div><span>首次判定</span><strong id="result-match">2 / 2</strong><small>两次查询</small></div>
+              <div><span>本关用时</span><strong id="result-time">00:00</strong><small>模拟校准</small></div>
+            </div>
+            <div class="result-recap">
+              <span><b>01</b> 检测</span><i>→</i><span><b>02</b> 对齐</span><i>→</i><span><b>03</b> 编码</span><i>→</i><span><b>04</b> 阈值判定</span>
+            </div>
+            <ul class="takeaways">
+              <li><b>检测不是识别。</b>边界框只说“脸在哪里”，身份要在特征比对后才有结论。</li>
+              <li><b>5 点只负责摆正。</b>相似变换统一旋转、尺度和平移；身份由模型输出的 512 维向量表示。</li>
+              <li><b>阈值是一道选择题。</b>最高分没过阈值，就拒绝为“无匹配”，而不是硬选最像的人。</li>
+            </ul>
+            <div class="next-teaser">
+              <span class="kicker">NEXT TRANSMISSION / 下一关预告</span>
+              <p><b>LEVEL 02 — 活体检测</b><span>一张打印出来的脸，能否骗过镜头？</span><em>未解锁</em></p>
+            </div>
+            <div class="result-actions">
+              <button id="btn-replay" class="btn btn-primary" type="button">再校准一次 <span aria-hidden="true">↺</span></button>
+              <button id="btn-result-source" class="btn btn-soft" type="button">查看底片原件</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="actionbar">
+        <div class="hint-wrap">
+          <span class="hint-label">INSTRUCTION / 操作</span>
+          <p id="hint">点击「接入底片 027」开始校准。</p>
+        </div>
+        <div class="action-buttons">
+          <button id="btn-secondary" class="btn btn-soft" type="button">清除</button>
+          <button id="btn-primary" class="btn btn-primary" type="button">开始校准 <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="panel right-panel" aria-label="遥测与真知注脚">
+      <section class="card telemetry-card">
+        <div class="card-head"><span class="kicker">TELEMETRY / 遥测</span><span class="live-pill" id="live-pill"><i></i>LIVE</span></div>
+        <div class="metric-grid">
+          <div class="metric"><span>检测框 IoU</span><strong id="m-iou">--</strong><small id="m-iou-sub">等待框选</small></div>
+          <div class="metric"><span>对齐残差 <i>px</i></span><strong id="m-align">--</strong><small id="m-align-sub">待定标</small></div>
+          <div class="metric"><span>特征维度</span><strong id="m-dim">--</strong><small id="m-dim-sub">待编码</small></div>
+          <div class="metric"><span>最高相似度</span><strong id="m-score">--</strong><small id="m-score-sub">待比对</small></div>
+        </div>
+      </section>
+
+      <section class="card detail-card">
+        <div class="card-head"><span class="kicker" id="detail-kicker">DETECTOR / 检测器</span><span class="card-index" id="detail-index">01</span></div>
+        <h3 id="detail-title">等待框选</h3>
+        <div id="detail-body" class="detail-body"></div>
+      </section>
+
+      <section class="card footnote-card">
+        <span class="kicker">LAB NOTE / 实验约定</span>
+        <p>本关的显示规则：<b>橙色</b>是正在操作的对象，<b>青绿</b>是已锁定 / 已通过。检测框、锚点、描边各有独立轮廓，不只靠颜色区分。</p>
+        <p>阈值 T = 0.60 是教学设定；真实系统按模型、场景和风险校准阈值。所有分数来自本页内置的 512 维模拟向量。</p>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="logbar">
+    <span class="log-tag">LOG</span>
+    <span class="log-clock" id="log-clock">T+00:00</span>
+    <span class="log-text" id="log-text">系统就绪。等待接入底片 027……</span>
+    <span class="log-keys">拖拽 = 框选 <i>·</i> 点击 = 落点 / 选择 <i>·</i> ENTER = 确认</span>
+  </footer>
+</div>
+
+<div class="modal" id="archive-modal" role="dialog" aria-modal="true" aria-labelledby="archive-modal-title" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-card" role="document">
+    <button class="modal-close" type="button" data-close-modal aria-label="关闭底片原件">×</button>
+    <div class="modal-image">
+      <img src="assets/archive-source.png" alt="原始档案底片 027：2ND GIG / FL.C 的旧式人脸扫描与界面框图">
+      <span class="modal-img-caption">SOURCE PLATE 027 / 2ND GIG · FL.C</span>
+    </div>
+    <div class="modal-copy">
+      <span class="kicker">ARCHIVE ORIGIN / 底片原件</span>
+      <h2 id="archive-modal-title">一张“人机接口”旧底片</h2>
+      <p>这张图是本关的视觉出处：奶油色网点、橙色编号与引线、青绿色竖排字，以及底部「传感—处理—决策—输出」的框图。</p>
+      <h4>上面的 27 个编号是什么？</h4>
+      <p>它们是这张图里的<b>艺术化扫描标记</b>，并不是人脸识别的通用标准。真实工程里常见 5 点、68 点等不同关键点方案；本关只取眼、鼻尖、嘴角 <b>5 个锚点</b>做相似变换对齐，这是 ArcFace / InsightFace 一类流程的常见做法。</p>
+      <h4>游戏用到了它的哪一部分？</h4>
+      <p>第一阶段直接把这张底片作为“档案 027”展示，供你拖拽框选人脸；整体界面沿用它的配色、网点、编号和竖排字。底片本身没有参与任何真实生物特征提取。</p>
+      <div class="modal-facts">
+        <div><span>风格</span><b>旧式 CRT / 功能主义印刷</b></div>
+        <div><span>关键点</span><b>5 点对齐（非 27 点）</b></div>
+        <div><span>特征</span><b>512 维模拟 embedding</b></div>
+        <div><span>阈值</span><b>余弦相似度 ≥ 0.60</b></div>
+      </div>
+      <button class="btn btn-primary" type="button" data-close-modal>回到校准台 <span aria-hidden="true">→</span></button>
+    </div>
+  </div>
+</div>
+
+<script>window.FACE_ARCHIVE_SRC = "assets/archive-source.png";</script>
+<script src="js/sim-core.js"></script>
+<script src="js/art.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
